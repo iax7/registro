@@ -8,14 +8,14 @@ Event registry and guest management system. Admins create **Events**; users regi
 
 | Layer     | Technology                                                |
 | --------- | --------------------------------------------------------- |
-| Language  | Ruby 4.0 (managed via [mise.toml](../mise.toml))          |
+| Language  | Ruby 4.0 (managed via [mise.toml](mise.toml))             |
 | Framework | Rails 8.1 (Propshaft, Solid Queue/Cache/Cable)            |
 | Database  | PostgreSQL — uses `citext`, `unaccent`, JSONB             |
 | Views     | **HAML** (not ERB)                                        |
 | Frontend  | Hotwire (Turbo + Stimulus), Bootstrap 5                   |
 | JS build  | esbuild via `jsbundling-rails`                            |
 | CSS build | Sass → PostCSS/autoprefixer via `cssbundling-rails` + bun |
-| Node      | 24 (managed via mise) — package manager: **npm**          |
+| Node      | 26 (managed via mise) — package manager: **npm**          |
 | Reports   | ThinReports (`.tlf` templates in `app/reports/`)          |
 
 ## Architecture
@@ -32,17 +32,17 @@ Event registry and guest management system. Admins create **Events**; users regi
 
 - `ApplicationController` — session auth helpers, `before_action :confirm_logged_in`
 - `ApiController` — stateless, Basic Auth, JSON responses only
-- Nested resources: `registries` → `guests` (see [config/routes.rb](../config/routes.rb))
+- Nested resources: `registries` → `guests` (see [config/routes.rb](config/routes.rb))
 
 **Models of note:**
 
-- `Guest` — 40+ abbreviated columns (`f_v1`, `t_d2`, `l_room`, `fu_v1`). These are intentional — check [docs/db.md](../docs/db.md) or [docs/db.dbml](../docs/db.dbml) before adding new fields.
+- `Guest` — 40+ abbreviated columns (`f_v1`, `t_d2`, `l_room`, `fu_v1`). These are intentional — check [docs/db.md](docs/db.md) or [docs/db.dbml](docs/db.dbml) before adding new fields.
 - `Event` — stores flexible settings and statistics as JSONB (`settings`, `statistics`).
 - `Totals` — non-AR model in `app/models/totals.rb` backed by `lib/totals_helper.rb`.
 
 ## Build & Test
 
-Use `just` commands (see [justfile](../justfile)):
+Use `just` commands (see [justfile](justfile)):
 
 ```bash
 just setup        # full setup for a new dev (mise + bundle + npm + db:prepare)
@@ -75,19 +75,19 @@ RAILS_ENV=test bin/rails db:seed:replant # verify seeds
 - **Double-quoted strings** everywhere — enforced by RuboCop.
 - **No frozen string literal comments** — disabled project-wide.
 - RuboCop only lints `app/` — `bin/`, `config/`, `db/`, `lib/`, `spec/` are excluded.
-- **Credentials:** sensitive config lives in `config/credentials.yml.enc`. App metadata (author, social IDs, URLs) is in [config/initializers/01_config.rb](../config/initializers/01_config.rb).
+- **Credentials:** sensitive config lives in `config/credentials.yml.enc`. App metadata (author, social IDs, URLs) is in [config/initializers/01_config.rb](config/initializers/01_config.rb).
 - **Environment variables:** use `.env` (via `dotenv-rails`). Copy from `.env.template` for new setups.
 - **Conventional Commits** enforced (`feat:`, `fix:`, `chore:`, etc.).
 - Database uses PostgreSQL `unaccent` extension for accent-insensitive searches — see `lib/unaccent.rb`.
 
 ## Key Files
 
-| File/Directory                          | Purpose                                       |
-| --------------------------------------- | --------------------------------------------- |
-| [config/routes.rb](../config/routes.rb) | Full routing — API, nested resources, reports |
-| [docs/db.md](../docs/db.md)             | Database schema documentation                 |
-| [docs/db.dbml](../docs/db.dbml)         | DBML source for schema diagrams               |
-| [lib/queries.rb](../lib/queries.rb)     | Reusable query objects                        |
-| [lib/auth.rb](../lib/auth.rb)           | JWT logic                                     |
-| [app/reports/](../app/reports/)         | ThinReports `.tlf` badge templates            |
-| [justfile](../justfile)                 | All development commands                      |
+| File/Directory                        | Purpose                                       |
+| ------------------------------------- | --------------------------------------------- |
+| [config/routes.rb](config/routes.rb)  | Full routing — API, nested resources, reports |
+| [docs/db.md](docs/db.md)              | Database schema documentation                 |
+| [docs/db.dbml](docs/db.dbml)          | DBML source for schema diagrams               |
+| [lib/queries.rb](lib/queries.rb)      | Reusable query objects                        |
+| [lib/auth.rb](lib/auth.rb)            | JWT logic                                     |
+| [app/reports/](app/reports/)          | ThinReports `.tlf` badge templates            |
+| [justfile](justfile)                  | All development commands                      |
