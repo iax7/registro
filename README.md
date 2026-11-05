@@ -79,7 +79,7 @@ DATABASE_URL=postgresql://postgres:123456@localhost:5432
 [rails-url]: https://rubyonrails.org/
 [psql-badge]: https://img.shields.io/badge/PostgreSQL-18-blue?style=flat&logo=postgresql&logoColor=336791&labelColor=white
 [psql-url]: https://www.postgresql.org/download/
-[node-badge]: https://img.shields.io/badge/NodeJS-24-blue?style=flat&logo=node.js&logoColor=339933&labelColor=white
+[node-badge]: https://img.shields.io/badge/NodeJS-26-blue?style=flat&logo=node.js&logoColor=339933&labelColor=white
 [node-url]: https://nodejs.org/en/
 [cc-img]: https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=00&labelColor=fff
 [cc-url]: https://conventionalcommits.org
