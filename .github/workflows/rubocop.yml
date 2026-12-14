@@ -3,10 +3,10 @@ name: "Rubocop"
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
   pull_request:
     # The branches below must be a subset of the branches above
-    branches: [ "master" ]
+    branches: [ "main" ]
   schedule:
     - cron: '42 4 * * 1' # Every Monday at 04:42 UTC
 
@@ -18,7 +18,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     # If running on a self-hosted runner, check it meets the requirements
     # listed at https://github.com/ruby/setup-ruby#using-self-hosted-runners
@@ -35,6 +35,6 @@ jobs:
         bundle exec rubocop --require code_scanning --format CodeScanning::SarifFormatter -o rubocop.sarif || true
 
     - name: Upload Sarif output
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: rubocop.sarif
