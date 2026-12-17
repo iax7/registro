@@ -84,7 +84,7 @@ class EventsController < ApplicationController
   def calculate_statistics
     require "create_event_statistics"
 
-    event = Event.find params[:event_id]
+    event = Event.find params.expect(:event_id)
     CreateEventStatistics.calculate event.name
     logger.info("*** Calculated Event statistics for [#{event.name}]")
 

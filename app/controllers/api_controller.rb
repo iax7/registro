@@ -19,7 +19,7 @@ class ApiController < ActionController::API
 
   # GET change_pwd/:user_id/:password
   def change_pwd
-    user = User.find params[:user_id]
+    user = User.find params.expect(:user_id)
     user.password = params[:password]
     user.save
 

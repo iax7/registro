@@ -69,7 +69,7 @@ class PaymentsController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_payment
-    @payment = Payment.find(params[:id])
+    @payment = Payment.find(params.expect(:id))
   end
 
   def payment_params

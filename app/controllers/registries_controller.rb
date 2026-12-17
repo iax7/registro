@@ -18,10 +18,10 @@ class RegistriesController < ApplicationController
         registries: Registry.column_names,
         guests: Guest.column_names
       }.with_indifferent_access
-      table, column = params[:order].include?(".") ? params[:order].split(".") : [:registries, params[:order]]
+      table, column = params[:order].include?(".") ? params.expect(:order).split(".") : [:registries, params[:order]]
 
       if valid_columns[table].include? column
-        order = params[:order]
+        order = params.expect(:order)
       else
         flash[:error] = "Columna de ordenamiento inválida: #{order}"
       end
@@ -205,7 +205,7 @@ class RegistriesController < ApplicationController
   end
 
   def edit_payment
-    @registry = Registry.find(params[:registry_id])
+    @registry = Registry.find(params.expect(:registry_id))
     respond_to do |format|
       format.turbo_stream
     end
