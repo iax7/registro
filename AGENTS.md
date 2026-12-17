@@ -66,7 +66,7 @@ bin/brakeman --quiet --no-pager          # security scan
 RAILS_ENV=test bin/rails db:seed:replant # verify seeds
 ```
 
-> **Note:** `spec/` exists from a previous RSpec setup. New tests go in `test/` using **minitest**. CI runs `bin/rails test`, not `rspec`.
+> **Note:** Tests live in `test/` and use **minitest**. CI runs `bin/rails test`.
 
 ## Conventions
 

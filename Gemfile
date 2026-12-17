@@ -52,12 +52,9 @@ group :development, :test do
   gem "code-scanning-rubocop", "~> 0.6.1"
   gem "dotenv-rails"
   gem "faker"
-  gem "rspec-rails", "~> 8.0"
   gem "rubocop", "~> 1.81", ">= 1.81.6"
   gem "rubocop-performance", "~> 1.26"
   gem "rubocop-rails", "~> 2.33", ">= 2.33.4"
-  gem "rubocop-rspec", "~> 3.7"
-  gem "simplecov", require: false
 end
 
 group :development do
